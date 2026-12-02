@@ -1,0 +1,1 @@
+{"name":"crt-accessibility-guard","trigger":"onFileSave","filePatterns":["styles.css","hk-neon.css","index.html"],"instruction":"Verify CRT scanline overlays maintain pointer-events: none, >=4.5:1 contrast across all 5 city themes, and F1-F6 keyboard navigation."}
