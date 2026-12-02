@@ -69,3 +69,50 @@ export function generateAsciiBanner(word) {
   const border = "═".repeat(clean.length * 2 + 6);
   return `╔${border}╗\n║   ${clean.split("").join(" ")}   ║\n╚${border}╝\n  ★ TRANSMITTED FROM PHANTOM BBS 1986 ★`;
 }
+
+// V7 WOW FEATURE: REAL LIVE AI ORACLE (Optional User Gemini API Key in localStorage + Live Wikipedia REST API Fallback)
+export async function askLiveOracle(query) {
+  const userKey = (localStorage.getItem("phantom_bbs_gemini_key") || "").trim();
+  const ts = new Date().toISOString().slice(11, 19) + " UTC";
+
+  // 1. If user supplied their own Gemini API key locally, call live Gemini 3 Flash directly!
+  if (userKey) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(userKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `You are PHANTOM AI ORACLE running inside a 1986 Neon CRT BBS terminal. Answer concisely in 3-5 crisp lines (plain text, no markdown stars):\n\n${query}` }] }],
+        }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (txt) return `[LIVE GEMINI 3 FLASH · ${ts}]\n${txt.trim()}`;
+      }
+    } catch { /* fall through to Wikipedia live knowledge */ }
+  }
+
+  // 2. Zero-Key Real Live Knowledge Engine: Query live Wikipedia Search + Summary API (CORS-open!)
+  try {
+    const clean = query.replace(/^(what is|who is|tell me about|explain|define)\s+/i, "").replace(/[?!.]+$/, "").trim();
+    const searchUrl = `https://en.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(clean)}&limit=1&namespace=0&format=json&origin=*`;
+    const sRes = await fetch(searchUrl);
+    if (sRes.ok) {
+      const sData = await sRes.json();
+      const title = sData?.[1]?.[0];
+      if (title) {
+        const sumRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
+        if (sumRes.ok) {
+          const sum = await sumRes.json();
+          if (sum?.extract) {
+            return `[LIVE KNOWLEDGE FEED · WIKIPEDIA API · ${ts}]\nTOPIC: ${sum.title}\n${sum.extract.slice(0, 420)}${sum.extract.length > 420 ? "..." : ""}\nSOURCE: ${sum.content_urls?.desktop?.page || "https://en.wikipedia.org"}`;
+          }
+        }
+      }
+    }
+  } catch { /* offline fallback */ }
+
+  return null;
+}

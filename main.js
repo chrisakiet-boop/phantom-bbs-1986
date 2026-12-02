@@ -2,7 +2,7 @@ import { RetroSynth } from "./synth.js?v=6";
 import { PhantomArcade } from "./arcade.js?v=6";
 import { TELETEXT_PAGES, oracleRespond, DEFAULT_BBS_POSTS, KIRO_INSPECTOR_FILES } from "./apps.js?v=6";
 import { FULL_I18N, STORY_I18N } from "./bbs-i18n.js?v=9";
-import { fetchLiveHackerNews, fetchLiveWorldWeather, runRealKiroDomAudit, generateAsciiBanner } from "./live-feeds.js?v=9";
+import { fetchLiveHackerNews, fetchLiveWorldWeather, runRealKiroDomAudit, generateAsciiBanner, askLiveOracle } from "./live-feeds.js?v=10";
 
 const synth = new RetroSynth();
 const BBS_KEY = "phantom_bbs_posts_v1";
@@ -89,15 +89,22 @@ document.getElementById("btn-skip-dial")?.addEventListener("click", () => {
   bootOverlay.hidden = true;
 });
 
-// 3. F1–F6 Module Navigation
+// 3. F1–F6 Module Navigation + Deep-Link Hash Routing (#teletext, #oracle, #bbs, #writer, #arcade, #kiro)
+const VALID_TABS = new Set(["teletext", "oracle", "bbs", "writer", "arcade", "kiro"]);
 let arcade = null;
-function switchTab(tab) {
+function switchTab(tab, pushHash = true) {
+  if (!VALID_TABS.has(tab)) tab = "teletext";
   document.querySelectorAll(".fn-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".view-pane").forEach((p) => { p.hidden = p.id !== `pane-${tab}`; });
+  if (pushHash && location.hash !== `#${tab}`) history.replaceState(null, "", `#${tab}`);
   synth.keyClick();
   if (tab !== "arcade" && arcade) arcade.stop();
 }
 document.querySelectorAll(".fn-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+window.addEventListener("hashchange", () => {
+  const h = location.hash.replace(/^#/, "");
+  if (VALID_TABS.has(h)) switchTab(h, false);
+});
 window.addEventListener("keydown", (e) => {
   const map = { F1: "teletext", F2: "oracle", F3: "bbs", F4: "writer", F5: "arcade", F6: "kiro" };
   if (map[e.key]) { e.preventDefault(); switchTab(map[e.key]); }
@@ -107,7 +114,9 @@ window.addEventListener("keydown", (e) => {
 let curLang = "en";
 let curTelePage = 100;
 let liveHN = null;
+let liveHNTime = "";
 let liveWeather = null;
+let liveWeatherTime = "";
 
 function renderTeletext(pageNum) {
   curTelePage = pageNum;
@@ -117,10 +126,10 @@ function renderTeletext(pageNum) {
   let title = pg.title;
   if (pageNum === 100 && liveHN) {
     cards = liveHN;
-    title = `${pg.title} · ● LIVE HACKER NEWS`;
+    title = `${pg.title} · ● LIVE HACKER NEWS (API · ${liveHNTime})`;
   } else if (pageNum === 300 && liveWeather) {
     cards = liveWeather;
-    title = `${pg.title} · ● LIVE SATELLITE`;
+    title = `${pg.title} · ● OPEN-METEO LIVE (${liveWeatherTime})`;
   }
   document.getElementById("tt-title").textContent = title;
   document.getElementById("tt-grid").innerHTML = cards.map((c) => `
@@ -132,9 +141,21 @@ function renderTeletext(pageNum) {
   document.querySelectorAll("[data-tt]").forEach((b) => b.classList.toggle("active", Number(b.dataset.tt) === pageNum));
 }
 
-// Fetch real live 2026 Hacker News & Open-Meteo World Weather in the background!
-fetchLiveHackerNews().then((items) => { if (items) { liveHN = items; if (curTelePage === 100) renderTeletext(100); } });
-fetchLiveWorldWeather().then((items) => { if (items) { liveWeather = items; if (curTelePage === 300) renderTeletext(300); } });
+// Fetch real live 2026 Hacker News & Open-Meteo World Weather with real UTC timestamp!
+fetchLiveHackerNews().then((items) => {
+  if (items) {
+    liveHN = items;
+    liveHNTime = new Date().toISOString().slice(11, 19) + " UTC";
+    if (curTelePage === 100) renderTeletext(100);
+  }
+});
+fetchLiveWorldWeather().then((items) => {
+  if (items) {
+    liveWeather = items;
+    liveWeatherTime = new Date().toISOString().slice(11, 19) + " UTC";
+    if (curTelePage === 300) renderTeletext(300);
+  }
+});
 document.querySelectorAll("[data-tt]").forEach((b) => b.addEventListener("click", () => { synth.keyClick(); renderTeletext(Number(b.dataset.tt)); }));
 renderTeletext(100);
 
@@ -151,23 +172,34 @@ function appendTerm(text, cls = "") {
 }
 appendTerm("PHANTOM AI ORACLE NODE [CONNECTED 56.6K] — TYPE /help, /audit, /code, /haunt OR ANY QUESTION.", "sys");
 
-function submitOracle() {
+async function submitOracle() {
   const val = termInput.value.trim();
   if (!val) return;
   synth.keyClick();
   const low = val.toLowerCase();
   if (low === "/clear") { termLog.innerHTML = ""; termInput.value = ""; return; }
+  if (low.startsWith("/key ")) {
+    const k = val.slice(5).trim();
+    if (k === "off") { localStorage.removeItem("phantom_bbs_gemini_key"); appendTerm("✓ Gemini BYOK cleared (using Live Wikipedia Knowledge Feed).", "sys"); }
+    else { localStorage.setItem("phantom_bbs_gemini_key", k); appendTerm("✓ Gemini API Key saved in local browser storage! Ask any question for live Gemini 3 Flash answers.", "sys"); }
+    termInput.value = "";
+    return;
+  }
   appendTerm(`SYSOP@1986> ${val}`, "user");
   termInput.value = "";
-  setTimeout(() => {
-    let reply;
-    if (low.startsWith("/audit")) reply = runRealKiroDomAudit();
-    else if (low.startsWith("/art")) reply = generateAsciiBanner(val.slice(4).trim() || "KIRO 1986");
-    else if (low.startsWith("/hn")) reply = liveHN ? liveHN.map((x) => `${x.h}\n  ${x.p}`).join("\n") : "Fetching live Hacker News feed...";
-    else reply = oracleRespond(val);
-    appendTerm(reply);
-    synth.beep();
-  }, 140);
+
+  if (low.startsWith("/audit")) { appendTerm(runRealKiroDomAudit()); synth.beep(); return; }
+  if (low.startsWith("/art")) { appendTerm(generateAsciiBanner(val.slice(4).trim() || "KIRO 1986")); synth.beep(); return; }
+  if (low.startsWith("/hn")) { appendTerm(liveHN ? liveHN.map((x) => `${x.h}\n  ${x.p}`).join("\n") : "Fetching live Hacker News feed..."); synth.beep(); return; }
+  if (low === "/help" || low.startsWith("/code") || low.startsWith("/haunt") || low.startsWith("/summarize")) {
+    appendTerm(oracleRespond(val)); synth.beep(); return;
+  }
+
+  // Real Live AI / Knowledge Query (Gemini BYOK or Live Wikipedia REST API!)
+  appendTerm("... DIALING NEURAL KNOWLEDGE NODE ...", "sys");
+  const liveAns = await askLiveOracle(val);
+  appendTerm(liveAns || oracleRespond(val));
+  synth.beep();
 }
 document.getElementById("btn-term-send")?.addEventListener("click", submitOracle);
 termInput?.addEventListener("keydown", (e) => { synth.keyClick(); if (e.key === "Enter") submitOracle(); });
@@ -337,6 +369,8 @@ document.getElementById("bbs-lang")?.addEventListener("change", (e) => {
   synth.beep();
 });
 applyBbsLang("en");
+const initHash = location.hash.replace(/^#/, "");
+if (VALID_TABS.has(initHash)) switchTab(initHash, false);
 
 // Live 60fps 56k Modem Carrier Oscilloscope Canvas (Multi-Color HK Neon Gradient!)
 const scopeCanvas = document.getElementById("scope-canvas");
