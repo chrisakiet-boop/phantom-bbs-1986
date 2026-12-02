@@ -369,6 +369,12 @@ document.getElementById("bbs-lang")?.addEventListener("change", (e) => {
   synth.beep();
 });
 applyBbsLang("en");
+const stampFeedUtc = () => {
+  const el = document.getElementById("tt-updated-utc");
+  if (el) el.textContent = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+};
+stampFeedUtc();
+setInterval(stampFeedUtc, 60000);
 const initHash = location.hash.replace(/^#/, "");
 if (VALID_TABS.has(initHash)) switchTab(initHash, false);
 
