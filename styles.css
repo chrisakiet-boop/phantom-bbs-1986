@@ -1,0 +1,429 @@
+/* PHANTOM BBS 1986 — Authentic 1986 Phosphor CRT Hardware Bezel & Operating System UI */
+:root {
+  --crt-bg: #031108;
+  --crt-panel: rgba(5, 24, 12, 0.86);
+  --crt-fg: #33ff66;
+  --crt-dim: #1d9a42;
+  --crt-accent: #9bffb3;
+  --crt-glow: rgba(51, 255, 102, 0.45);
+  --crt-border: rgba(51, 255, 102, 0.36);
+}
+[data-phosphor="amber"] {
+  --crt-bg: #130b02;
+  --crt-panel: rgba(28, 16, 4, 0.88);
+  --crt-fg: #ffb000;
+  --crt-dim: #b37400;
+  --crt-accent: #ffe08a;
+  --crt-glow: rgba(255, 176, 0, 0.45);
+  --crt-border: rgba(255, 176, 0, 0.38);
+}
+[data-phosphor="c64"] {
+  --crt-bg: #080d28;
+  --crt-panel: rgba(14, 22, 62, 0.9);
+  --crt-fg: #7dd3fc;
+  --crt-dim: #4c86c6;
+  --crt-accent: #e0f2fe;
+  --crt-glow: rgba(125, 211, 252, 0.48);
+  --crt-border: rgba(125, 211, 252, 0.4);
+}
+[data-phosphor="ghost"] {
+  --crt-bg: #0c0416;
+  --crt-panel: rgba(22, 8, 38, 0.9);
+  --crt-fg: #d8b4fe;
+  --crt-dim: #9333ea;
+  --crt-accent: #f5d0fe;
+  --crt-glow: rgba(192, 132, 252, 0.5);
+  --crt-border: rgba(192, 132, 252, 0.42);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 0%, #1c1d22 0%, #0b0c0f 68%, #050507 100%);
+  color: var(--crt-fg);
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+.desk-stage {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 18px 20px 28px;
+}
+
+/* PHYSICAL 1986 CRT MONITOR BEZEL */
+.crt-chassis {
+  background: linear-gradient(160deg, #27272c 0%, #17171b 55%, #111114 100%);
+  border-radius: 26px;
+  padding: 20px 22px 18px;
+  border: 2px solid #35353c;
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.85),
+    inset 0 2px 3px rgba(255, 255, 255, 0.14),
+    inset 0 -4px 12px rgba(0, 0, 0, 0.7);
+}
+
+.crt-bezel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 6px 12px;
+  flex-wrap: wrap;
+}
+.hardware-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.power-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--crt-fg);
+  box-shadow: 0 0 12px var(--crt-fg);
+}
+.hw-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hw-btn {
+  background: #101014;
+  color: #d4d4d8;
+  border: 1px solid #3f3f46;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.hw-btn:hover, .hw-btn.active {
+  border-color: var(--crt-fg);
+  color: var(--crt-fg);
+  box-shadow: 0 0 12px var(--crt-glow);
+}
+
+/* GLASS CRT TUBE SCREEN */
+.crt-screen {
+  position: relative;
+  background: var(--crt-bg);
+  border-radius: 18px;
+  border: 4px solid #09090c;
+  min-height: 760px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.72),
+    0 0 28px var(--crt-glow);
+  text-shadow: 0 0 7px var(--crt-glow);
+}
+
+/* TOGGLEABLE SCANLINE & GLASS CURVATURE OVERLAY (pointer-events: none for accessibility!) */
+.crt-screen.fx-on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.22) 0px,
+      rgba(0, 0, 0, 0.22) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.52) 100%);
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* OS STATUS HEADER INSIDE CRT */
+.os-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: var(--crt-fg);
+  color: #030b05;
+  text-shadow: none;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  flex-wrap: wrap;
+}
+.os-nav {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--crt-border);
+  background: rgba(0, 0, 0, 0.28);
+}
+.fn-btn {
+  background: transparent;
+  color: var(--crt-fg);
+  border: 1px solid var(--crt-border);
+  padding: 9px 8px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.14s;
+}
+.fn-btn span { opacity: 0.72; margin-right: 4px; }
+.fn-btn:hover, .fn-btn.active {
+  background: var(--crt-fg);
+  color: #030b05;
+  text-shadow: none;
+  box-shadow: 0 0 16px var(--crt-glow);
+}
+
+/* MAIN CRT WORKSPACE */
+.os-body {
+  flex: 1;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.view-pane[hidden] { display: none; }
+
+.ascii-banner {
+  margin: 0 0 10px;
+  font-size: 11px;
+  line-height: 1.15;
+  color: var(--crt-accent);
+  overflow-x: auto;
+}
+
+/* TELETEXT GRID */
+.tt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.tt-pages { display: flex; gap: 6px; flex-wrap: wrap; }
+.crt-btn {
+  background: transparent;
+  color: var(--crt-fg);
+  border: 1px solid var(--crt-fg);
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.crt-btn:hover, .crt-btn.active {
+  background: var(--crt-fg);
+  color: #030b05;
+  text-shadow: none;
+}
+.tt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.crt-box {
+  border: 1px solid var(--crt-border);
+  background: var(--crt-panel);
+  padding: 14px;
+}
+.crt-box h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  border-bottom: 1px dashed var(--crt-border);
+  padding-bottom: 6px;
+  color: var(--crt-accent);
+}
+.crt-box p, .crt-box li {
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 0 0 6px;
+}
+
+/* AI ORACLE TERMINAL */
+.term-log {
+  height: 410px;
+  overflow-y: auto;
+  border: 1px solid var(--crt-border);
+  background: rgba(0, 0, 0, 0.42);
+  padding: 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.term-line.user { color: var(--crt-accent); font-weight: 800; }
+.term-line.sys { color: var(--crt-dim); }
+.term-input-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.crt-input, .crt-textarea {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--crt-accent);
+  border: 1px solid var(--crt-fg);
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+.crt-textarea {
+  width: 100%;
+  min-height: 360px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+/* BBS FORUM */
+.bbs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.bbs-post {
+  border: 1px solid var(--crt-border);
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.34);
+}
+.bbs-post-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--crt-accent);
+  margin-bottom: 4px;
+  font-weight: 800;
+}
+
+/* ARCADE */
+.arcade-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--crt-border);
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#arcade-canvas {
+  width: 100%;
+  max-width: 820px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border: 1px solid var(--crt-fg);
+}
+
+/* BOOT / DIAL-UP OVERLAY */
+.boot-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--crt-bg);
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+}
+.boot-overlay[hidden] { display: none; }
+.boot-card {
+  max-width: 660px;
+  border: 2px solid var(--crt-fg);
+  padding: 28px;
+  background: rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0 40px var(--crt-glow);
+}
+.boot-btn {
+  margin-top: 16px;
+  padding: 13px 26px;
+  background: var(--crt-fg);
+  color: #030b05;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 0 24px var(--crt-glow);
+}
+.os-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 18px;
+  border-top: 1px solid var(--crt-border);
+  font-size: 11px;
+  color: var(--crt-dim);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .os-nav { grid-template-columns: repeat(3, 1fr); }
+  .tt-grid { grid-template-columns: 1fr; }
+}
+
+/* === V2 LIVE CRT OSCILLOSCOPE, GLOBAL NODE RADAR & STATUS STRIP === */
+.tele-lower-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.scope-canvas {
+  width: 100%;
+  height: 175px;
+  display: block;
+  background: rgba(0, 0, 0, 0.48);
+  border: 1px solid var(--crt-border);
+}
+.node-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11.5px;
+}
+.node-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border: 1px dashed var(--crt-border);
+  background: rgba(0, 0, 0, 0.28);
+}
+.node-row strong { color: var(--crt-accent); }
+.hw-select {
+  background: #101014;
+  color: var(--crt-fg);
+  border: 1px solid var(--crt-border);
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .tele-lower-grid { grid-template-columns: 1fr; }
+}

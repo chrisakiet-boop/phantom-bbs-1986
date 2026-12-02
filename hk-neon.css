@@ -1,0 +1,370 @@
+/* === V3 HONG KONG NEON RETRO-MODERN THEME (Colorful Kowloon 1986 × Modern Editorial OS) === */
+
+:root, [data-phosphor="hk"] {
+  --crt-bg: #0a0814;
+  --crt-panel: rgba(18, 14, 34, 0.88);
+  --crt-fg: #00f5d4;
+  --crt-dim: #a5b4fc;
+  --crt-accent: #ffd166;
+  --crt-pink: #ff2a85;
+  --crt-orange: #ff7a00;
+  --crt-glow: rgba(0, 245, 212, 0.42);
+  --crt-border: rgba(255, 42, 133, 0.34);
+}
+
+body {
+  background:
+    radial-gradient(900px 460px at 14% 0%, rgba(255, 42, 133, 0.24), transparent 60%),
+    radial-gradient(900px 460px at 86% 4%, rgba(0, 245, 212, 0.22), transparent 60%),
+    radial-gradient(700px 400px at 50% 100%, rgba(255, 209, 102, 0.14), transparent 60%),
+    #080611 !important;
+}
+
+.crt-chassis {
+  background: linear-gradient(155deg, #211c33 0%, #141022 52%, #0d0a18 100%) !important;
+  border: 2px solid rgba(255, 42, 133, 0.42) !important;
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.85),
+    0 0 50px rgba(255, 42, 133, 0.16),
+    0 0 50px rgba(0, 245, 212, 0.12) !important;
+}
+
+.crt-screen {
+  border-color: #161128 !important;
+  box-shadow:
+    inset 0 0 70px rgba(0, 0, 0, 0.65),
+    0 0 32px rgba(0, 245, 212, 0.22) !important;
+}
+
+/* COLORFUL HONG KONG NEON TOP STATUS BAR */
+[data-phosphor="hk"] .os-header {
+  background: linear-gradient(90deg, #ff2a85 0%, #ff7a00 45%, #ffd166 78%, #00f5d4 100%) !important;
+  color: #090612 !important;
+  font-weight: 900 !important;
+}
+
+/* HONG KONG NEON CINEMATIC BANNER STRIP INSIDE OS */
+.hk-hero-strip {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 209, 102, 0.48);
+  min-height: 126px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #120d24;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+.hk-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url("hk-neon-banner.jpg") center/cover no-repeat;
+  opacity: 0.55;
+  filter: saturate(1.25) contrast(1.06);
+}
+.hk-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(92deg, rgba(10, 8, 20, 0.92) 0%, rgba(16, 10, 32, 0.68) 56%, rgba(10, 8, 20, 0.45) 100%);
+}
+.hk-hero-left, .hk-neon-sign {
+  position: relative;
+  z-index: 2;
+}
+.hk-hero-left h1 {
+  margin: 0 0 5px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, #ffd166 0%, #ff2a85 52%, #00f5d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.hk-hero-left p {
+  margin: 0;
+  font-size: 12px;
+  color: #e2e8f0;
+  max-width: 660px;
+  line-height: 1.5;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+.hk-tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+  flex-wrap: wrap;
+}
+.hk-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-shadow: none;
+  letter-spacing: 0.05em;
+}
+.hk-pill.pink { background: rgba(255, 42, 133, 0.22); border: 1px solid #ff2a85; color: #ff85b8; }
+.hk-pill.jade { background: rgba(0, 245, 212, 0.18); border: 1px solid #00f5d4; color: #67ffea; }
+.hk-pill.gold { background: rgba(255, 209, 102, 0.2); border: 1px solid #ffd166; color: #ffe599; }
+
+/* VERTICAL HONG KONG NEON SIGNBOARD BADGE */
+.hk-neon-sign {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(10, 7, 22, 0.82);
+  border: 1.5px solid #ff2a85;
+  box-shadow: 0 0 22px rgba(255, 42, 133, 0.45), inset 0 0 12px rgba(0, 245, 212, 0.2);
+  backdrop-filter: blur(8px);
+}
+.hk-kanji {
+  writing-mode: vertical-rl;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #ffd166;
+  text-shadow: 0 0 12px rgba(255, 209, 102, 0.85);
+}
+.hk-sign-meta strong {
+  display: block;
+  font-size: 12px;
+  color: #00f5d4;
+  letter-spacing: 0.08em;
+}
+.hk-sign-meta span {
+  display: block;
+  font-size: 10px;
+  color: #ff85b8;
+  margin-top: 2px;
+}
+
+/* COLORFUL RETRO-MODERN F1–F6 ICON TABS */
+.os-nav {
+  gap: 8px !important;
+  padding: 10px 16px !important;
+}
+.fn-btn {
+  display: flex !important;
+  align-items: center;
+  gap: 7px;
+  border-radius: 10px !important;
+  padding: 9px 10px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.12) !important;
+  color: #f1f5f9 !important;
+  text-shadow: none !important;
+}
+.fn-ico {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.fn-btn[data-tab="teletext"] .fn-ico { background: rgba(0, 245, 212, 0.22); border: 1px solid #00f5d4; }
+.fn-btn[data-tab="oracle"] .fn-ico   { background: rgba(255, 42, 133, 0.24); border: 1px solid #ff2a85; }
+.fn-btn[data-tab="bbs"] .fn-ico      { background: rgba(255, 209, 102, 0.24); border: 1px solid #ffd166; }
+.fn-btn[data-tab="writer"] .fn-ico   { background: rgba(255, 122, 0, 0.24); border: 1px solid #ff7a00; }
+.fn-btn[data-tab="arcade"] .fn-ico   { background: rgba(168, 85, 247, 0.28); border: 1px solid #c084fc; }
+.fn-btn[data-tab="kiro"] .fn-ico     { background: rgba(56, 189, 248, 0.24); border: 1px solid #38bdf8; }
+
+.fn-btn:hover {
+  transform: translateY(-2px);
+  border-color: #ffd166 !important;
+  background: rgba(255, 209, 102, 0.1) !important;
+}
+[data-phosphor="hk"] .fn-btn.active {
+  background: linear-gradient(135deg, #ff2a85, #ff7a00) !important;
+  border-color: #ffd166 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(255, 42, 133, 0.45) !important;
+}
+[data-phosphor="hk"] .fn-btn.active .fn-ico {
+  background: rgba(10, 8, 20, 0.55);
+  border-color: #ffd166;
+}
+
+/* MULTI-COLOR HONG KONG NEON TELETEXT CARDS */
+[data-phosphor="hk"] .crt-box {
+  border-radius: 12px !important;
+  background: linear-gradient(160deg, rgba(24, 18, 44, 0.92), rgba(12, 9, 24, 0.94)) !important;
+  border: 1.5px solid rgba(0, 245, 212, 0.32) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+[data-phosphor="hk"] .tt-grid .crt-box:nth-child(1) { border-color: rgba(255, 42, 133, 0.55) !important; }
+[data-phosphor="hk"] .tt-grid .crt-box:nth-child(1) h3 { color: #ff6ba9 !important; }
+[data-phosphor="hk"] .tt-grid .crt-box:nth-child(2) { border-color: rgba(0, 245, 212, 0.55) !important; }
+[data-phosphor="hk"] .tt-grid .crt-box:nth-child(2) h3 { color: #00f5d4 !important; }
+[data-phosphor="hk"] .tt-grid .crt-box:nth-child(3) { border-color: rgba(255, 209, 102, 0.55) !important; }
+[data-phosphor="hk"] .tt-grid .crt-box:nth-child(3) h3 { color: #ffd166 !important; }
+[data-phosphor="hk"] .tt-grid .crt-box:nth-child(4) { border-color: rgba(192, 132, 252, 0.55) !important; }
+[data-phosphor="hk"] .tt-grid .crt-box:nth-child(4) h3 { color: #d8b4fe !important; }
+
+[data-phosphor="hk"] .crt-box p { color: #dbeafe !important; text-shadow: none !important; }
+[data-phosphor="hk"] .crt-btn {
+  border-radius: 8px !important;
+  border-color: #00f5d4 !important;
+  color: #00f5d4 !important;
+}
+[data-phosphor="hk"] .crt-btn.active, [data-phosphor="hk"] .crt-btn:hover {
+  background: linear-gradient(135deg, #00f5d4, #38bdf8) !important;
+  color: #080612 !important;
+  border-color: #ffffff !important;
+}
+[data-phosphor="hk"] .node-row strong { color: #ffd166 !important; }
+[data-phosphor="hk"] .node-row span { color: #f8fafc !important; }
+
+@media (max-width: 900px) {
+  .hk-hero-strip { flex-direction: column; align-items: flex-start; }
+}
+
+/* === V4 MULTI-COLOR WORLD CITY NEON THEMES (NEW YORK, PARIS, LONDON) + LANDMARK EMBLEM === */
+.city-landmark-svg {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 10px var(--crt-fg));
+}
+
+/* NEW YORK: Times Square Emerald + Taxi Gold + Electric Cyan */
+[data-phosphor="green"] body, html[data-phosphor="green"] body {
+  background: radial-gradient(900px 460px at 14% 0%, rgba(0, 255, 136, 0.24), transparent 60%),
+              radial-gradient(900px 460px at 86% 4%, rgba(255, 214, 10, 0.22), transparent 60%), #050f0a !important;
+}
+[data-phosphor="green"] .os-header { background: linear-gradient(90deg, #00ff88 0%, #00d4ff 50%, #ffd60a 100%) !important; color: #041009 !important; font-weight: 900 !important; }
+[data-phosphor="green"] .fn-btn.active { background: linear-gradient(135deg, #00ff88, #00b4d8) !important; border-color: #ffd60a !important; color: #031209 !important; box-shadow: 0 6px 20px rgba(0, 255, 136, 0.42) !important; }
+[data-phosphor="green"] .crt-box { border-radius: 12px !important; background: linear-gradient(160deg, rgba(8, 32, 22, 0.92), rgba(5, 18, 13, 0.95)) !important; }
+[data-phosphor="green"] .tt-grid .crt-box:nth-child(1) { border-color: #00ff88 !important; }
+[data-phosphor="green"] .tt-grid .crt-box:nth-child(1) h3 { color: #00ff88 !important; }
+[data-phosphor="green"] .tt-grid .crt-box:nth-child(2) { border-color: #ffd60a !important; }
+[data-phosphor="green"] .tt-grid .crt-box:nth-child(2) h3 { color: #ffd60a !important; }
+[data-phosphor="green"] .tt-grid .crt-box:nth-child(3) { border-color: #00d4ff !important; }
+[data-phosphor="green"] .tt-grid .crt-box:nth-child(3) h3 { color: #00d4ff !important; }
+[data-phosphor="green"] .tt-grid .crt-box:nth-child(4) { border-color: #a3e635 !important; }
+[data-phosphor="green"] .tt-grid .crt-box:nth-child(4) h3 { color: #a3e635 !important; }
+[data-phosphor="green"] .crt-box p { color: #e2f8ec !important; text-shadow: none !important; }
+[data-phosphor="green"] .hk-neon-sign { border-color: #00ff88 !important; box-shadow: 0 0 22px rgba(0, 255, 136, 0.45) !important; }
+
+/* PARIS: Moulin Rouge Rose + Champs-Élysées Gold + Seine Azure */
+[data-phosphor="amber"] body, html[data-phosphor="amber"] body {
+  background: radial-gradient(900px 460px at 14% 0%, rgba(255, 183, 3, 0.25), transparent 60%),
+              radial-gradient(900px 460px at 86% 4%, rgba(255, 77, 109, 0.25), transparent 60%), #14090d !important;
+}
+[data-phosphor="amber"] .os-header { background: linear-gradient(90deg, #ff4d6d 0%, #ffb703 55%, #38bdf8 100%) !important; color: #160904 !important; font-weight: 900 !important; }
+[data-phosphor="amber"] .fn-btn.active { background: linear-gradient(135deg, #ffb703, #ff4d6d) !important; border-color: #ffe599 !important; color: #160904 !important; box-shadow: 0 6px 20px rgba(255, 183, 3, 0.45) !important; }
+[data-phosphor="amber"] .crt-box { border-radius: 12px !important; background: linear-gradient(160deg, rgba(36, 18, 22, 0.92), rgba(20, 10, 14, 0.95)) !important; }
+[data-phosphor="amber"] .tt-grid .crt-box:nth-child(1) { border-color: #ffb703 !important; }
+[data-phosphor="amber"] .tt-grid .crt-box:nth-child(1) h3 { color: #ffb703 !important; }
+[data-phosphor="amber"] .tt-grid .crt-box:nth-child(2) { border-color: #ff4d6d !important; }
+[data-phosphor="amber"] .tt-grid .crt-box:nth-child(2) h3 { color: #ff758f !important; }
+[data-phosphor="amber"] .tt-grid .crt-box:nth-child(3) { border-color: #38bdf8 !important; }
+[data-phosphor="amber"] .tt-grid .crt-box:nth-child(3) h3 { color: #7dd3fc !important; }
+[data-phosphor="amber"] .tt-grid .crt-box:nth-child(4) { border-color: #fb923c !important; }
+[data-phosphor="amber"] .tt-grid .crt-box:nth-child(4) h3 { color: #fdba74 !important; }
+[data-phosphor="amber"] .crt-box p { color: #fef3c7 !important; text-shadow: none !important; }
+[data-phosphor="amber"] .hk-neon-sign { border-color: #ffb703 !important; box-shadow: 0 0 22px rgba(255, 183, 3, 0.48) !important; }
+
+/* LONDON: Soho Electric Violet + Royal Crimson + Thames Cyan */
+[data-phosphor="ghost"] body, html[data-phosphor="ghost"] body {
+  background: radial-gradient(900px 460px at 14% 0%, rgba(192, 132, 252, 0.28), transparent 60%),
+              radial-gradient(900px 460px at 86% 4%, rgba(255, 51, 102, 0.24), transparent 60%), #0c0618 !important;
+}
+[data-phosphor="ghost"] .os-header { background: linear-gradient(90deg, #c084fc 0%, #ff3366 52%, #22d3ee 100%) !important; color: #0b0516 !important; font-weight: 900 !important; }
+[data-phosphor="ghost"] .fn-btn.active { background: linear-gradient(135deg, #a855f7, #ff3366) !important; border-color: #22d3ee !important; color: #ffffff !important; box-shadow: 0 6px 20px rgba(168, 85, 247, 0.48) !important; }
+[data-phosphor="ghost"] .crt-box { border-radius: 12px !important; background: linear-gradient(160deg, rgba(28, 14, 48, 0.92), rgba(14, 8, 28, 0.95)) !important; }
+[data-phosphor="ghost"] .tt-grid .crt-box:nth-child(1) { border-color: #c084fc !important; }
+[data-phosphor="ghost"] .tt-grid .crt-box:nth-child(1) h3 { color: #d8b4fe !important; }
+[data-phosphor="ghost"] .tt-grid .crt-box:nth-child(2) { border-color: #ff3366 !important; }
+[data-phosphor="ghost"] .tt-grid .crt-box:nth-child(2) h3 { color: #ff6b8e !important; }
+[data-phosphor="ghost"] .tt-grid .crt-box:nth-child(3) { border-color: #22d3ee !important; }
+[data-phosphor="ghost"] .tt-grid .crt-box:nth-child(3) h3 { color: #67e8f9 !important; }
+[data-phosphor="ghost"] .tt-grid .crt-box:nth-child(4) { border-color: #f472b6 !important; }
+[data-phosphor="ghost"] .tt-grid .crt-box:nth-child(4) h3 { color: #f9a8d4 !important; }
+[data-phosphor="ghost"] .crt-box p { color: #f3e8ff !important; text-shadow: none !important; }
+[data-phosphor="ghost"] .hk-neon-sign { border-color: #c084fc !important; box-shadow: 0 0 22px rgba(192, 132, 252, 0.5) !important; }
+
+/* FUJI JAPAN: Sakura Pink + Rising Sun Crimson + Fuji Snow Ice Cyan */
+[data-phosphor="fuji"] {
+  --crt-bg: #110710;
+  --crt-panel: rgba(30, 12, 26, 0.92);
+  --crt-fg: #ff5c93;
+  --crt-dim: #f9a8d4;
+  --crt-accent: #e0f2fe;
+  --crt-glow: rgba(255, 92, 147, 0.48);
+  --crt-border: rgba(255, 92, 147, 0.42);
+}
+[data-phosphor="fuji"] body, html[data-phosphor="fuji"] body {
+  background: radial-gradient(900px 460px at 14% 0%, rgba(255, 92, 147, 0.28), transparent 60%),
+              radial-gradient(900px 460px at 86% 4%, rgba(56, 189, 248, 0.22), transparent 60%), #110710 !important;
+}
+[data-phosphor="fuji"] .fn-btn.active { background: linear-gradient(135deg, #ff2e55, #ff5c93) !important; border-color: #e0f2fe !important; color: #ffffff !important; box-shadow: 0 6px 20px rgba(255, 46, 85, 0.48) !important; }
+[data-phosphor="fuji"] .crt-box { border-radius: 12px !important; background: linear-gradient(160deg, rgba(34, 14, 30, 0.92), rgba(16, 8, 18, 0.95)) !important; }
+[data-phosphor="fuji"] .tt-grid .crt-box:nth-child(1) { border-color: #ff5c93 !important; }
+[data-phosphor="fuji"] .tt-grid .crt-box:nth-child(1) h3 { color: #ff85b3 !important; }
+[data-phosphor="fuji"] .tt-grid .crt-box:nth-child(2) { border-color: #38bdf8 !important; }
+[data-phosphor="fuji"] .tt-grid .crt-box:nth-child(2) h3 { color: #7dd3fc !important; }
+[data-phosphor="fuji"] .tt-grid .crt-box:nth-child(3) { border-color: #ffd166 !important; }
+[data-phosphor="fuji"] .tt-grid .crt-box:nth-child(3) h3 { color: #fde68a !important; }
+[data-phosphor="fuji"] .tt-grid .crt-box:nth-child(4) { border-color: #ff2e55 !important; }
+[data-phosphor="fuji"] .tt-grid .crt-box:nth-child(4) h3 { color: #fda4af !important; }
+[data-phosphor="fuji"] .crt-box p { color: #fdf2f8 !important; text-shadow: none !important; }
+[data-phosphor="fuji"] .hk-neon-sign { border-color: #ff5c93 !important; box-shadow: 0 0 24px rgba(255, 92, 147, 0.5) !important; }
+
+/* STORY / MANIFESTO PILL BUTTON & MODAL */
+.hk-pill.story-cta {
+  background: linear-gradient(135deg, #ff2a85, #ffd166);
+  border: 1px solid #ffffff;
+  color: #090612;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255, 42, 133, 0.5);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.hk-pill.story-cta:hover { transform: translateY(-1px) scale(1.03); box-shadow: 0 0 24px rgba(255, 209, 102, 0.7); }
+.story-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 4, 12, 0.82);
+  backdrop-filter: blur(12px);
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.story-backdrop[hidden] { display: none; }
+.story-card {
+  width: 100%;
+  max-width: 680px;
+  background: linear-gradient(160deg, #16102b, #0a0714);
+  border: 1.5px solid var(--crt-fg);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8), 0 0 36px var(--crt-glow);
+}
+.story-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffd166;
+  font-size: 14px;
+}
+.story-chapters { display: flex; flex-direction: column; gap: 12px; }
+.story-chap {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--crt-fg);
+}
+.story-chap h4 { margin: 0 0 5px; font-size: 12px; color: #00f5d4; letter-spacing: 0.06em; }
+.story-chap p { margin: 0; font-size: 12.5px; color: #e2e8f0; line-height: 1.6; text-shadow: none; }

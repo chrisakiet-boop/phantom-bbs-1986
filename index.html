@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-phosphor="hk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHANTOM BBS 1986 · Kowloon Neon Retro-Modern AI OS (Kiroween 2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="hk-neon.css?v=8" />
+</head>
+<body>
+  <div class="desk-stage">
+    <div class="crt-chassis">
+      <!-- PHYSICAL 1986 MONITOR HARDWARE BEZEL CONTROLS -->
+      <div class="crt-bezel-top">
+        <div class="hardware-brand">
+          <span class="power-led"></span>
+          <span>PHANTOM-CRT 1986 · KOWLOON NEON EDITION · KIROWEEN</span>
+        </div>
+        <div class="hw-controls">
+          <button class="hw-btn active" data-set-phosphor="hk" type="button">🏮 HONG KONG</button>
+          <button class="hw-btn" data-set-phosphor="fuji" type="button">🗻 FUJI JAPAN</button>
+          <button class="hw-btn" data-set-phosphor="green" type="button">🗽 NEW YORK</button>
+          <button class="hw-btn" data-set-phosphor="amber" type="button">🗼 PARIS</button>
+          <button class="hw-btn" data-set-phosphor="ghost" type="button">🎡 LONDON</button>
+          <button id="btn-crt-fx" class="hw-btn active" type="button">CRT FX: ON</button>
+          <button id="btn-music" class="hw-btn" type="button">♪ CHIPTUNE: OFF</button>
+          <button id="btn-audio" class="hw-btn active" type="button">AUDIO: ON</button>
+          <select id="bbs-lang" class="hw-select" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="vi">VI</option>
+            <option value="jp">JP</option>
+            <option value="kr">KR</option>
+            <option value="cn">CN</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- GLASS CRT DISPLAY -->
+      <div id="crt-screen" class="crt-screen fx-on">
+        <!-- DIAL-UP BOOT OVERLAY (Dismissed on click or auto-bypassed for instant demo) -->
+        <div id="boot-overlay" class="boot-overlay" hidden>
+          <div class="boot-card">
+            <pre class="ascii-banner">
+ ____  _   _    _    _   _ _____ ___  __  __    ____  ____  ____  
+|  _ \| | | |  / \  | \ | |_   _/ _ \|  \/  |  | __ )| __ )/ ___| 
+| |_) | |_| | / _ \ |  \| | | || | | | |\/| |  |  _ \|  _ \\___ \ 
+|  __/|  _  |/ ___ \| |\  | | || |_| | |  | |  | |_) | |_) |___) |
+|_|   |_| |_/_/   \_\_| \_| |_| \___/|_|  |_|  |____/|____/|____/ 
+            </pre>
+            <p id="boot-status" style="font-size:13px;">READY TO DIAL 1986 MAINFRAME · 56,600 BPS V.34 CARRIER</p>
+            <button id="btn-power-on" class="boot-btn" type="button">⚡ POWER ON &amp; DIAL 56K MODEM</button>
+            <div style="margin-top:10px;"><button id="btn-skip-dial" class="crt-btn" type="button">SKIP DIRECTLY TO OS →</button></div>
+          </div>
+        </div>
+
+        <!-- FUNCTION KEY BAR (F1-F6) WITH COLORFUL RETRO-MODERN ICONS -->
+        <nav class="os-nav" aria-label="Function Key Modules">
+          <button class="fn-btn active" data-tab="teletext" type="button"><span class="fn-ico">📺</span><span>[F1] TELETEXT</span></button>
+          <button class="fn-btn" data-tab="oracle" type="button"><span class="fn-ico">🔮</span><span>[F2] AI ORACLE</span></button>
+          <button class="fn-btn" data-tab="bbs" type="button"><span class="fn-ico">☎️</span><span>[F3] BBS FORUM</span></button>
+          <button class="fn-btn" data-tab="writer" type="button"><span class="fn-ico">💾</span><span>[F4] WORDSTAR</span></button>
+          <button class="fn-btn" data-tab="arcade" type="button"><span class="fn-ico">🕹️</span><span>[F5] ARCADE</span></button>
+          <button class="fn-btn" data-tab="kiro" type="button"><span class="fn-ico">👻</span><span>[F6] .KIRO</span></button>
+        </nav>
+
+        <!-- MAIN CRT WORKSPACE -->
+        <main class="os-body">
+          <!-- HONG KONG 1986 RETRO-MODERN NEON HERO STRIP -->
+          <section class="hk-hero-strip">
+            <div class="hk-hero-bg"></div>
+            <div class="hk-hero-scrim"></div>
+            <div class="hk-hero-left">
+              <h1>PHANTOM BBS 1986 · HONG KONG NEON OS</h1>
+              <p id="hero-desc">Old-school 1986 Dial-Up CRT &amp; Teletext resurrected with modern AI intelligence, 56k procedural modem audio, 8-bit synthwave, and 60fps arcade action.</p>
+              <div class="hk-tags">
+                <span id="pill-1" class="hk-pill pink">⚡ KIROWEEN 2026 · RESURRECTION</span>
+                <span id="pill-2" class="hk-pill jade">📡 56.6K NEURAL CARRIER</span>
+                <span id="pill-3" class="hk-pill gold">✨ .KIRO SPEC-DRIVEN</span>
+                <button id="btn-open-story" class="hk-pill story-cta" type="button">📖 WHY 1986? · OUR STORY →</button>
+              </div>
+            </div>
+            <div class="hk-neon-sign">
+              <div id="city-landmark" class="city-landmark-svg" aria-hidden="true"></div>
+              <div class="hk-kanji">九龍霓虹</div>
+              <div class="hk-sign-meta">
+                <strong>HONG KONG · 1986</strong>
+                <span id="os-clock">08:45:00</span>
+                <span id="city-status">● LIVE NEON CITY</span>
+              </div>
+            </div>
+          </section>
+          <!-- [F1] TELETEXT -->
+          <section id="pane-teletext" class="view-pane">
+            <div class="tt-bar">
+              <strong id="tt-title" style="font-size:14px;">P100 · GLOBAL TECH &amp; AI BRIEFING</strong>
+              <div class="tt-pages">
+                <button class="crt-btn active" data-tt="100" type="button">P100 TECH</button>
+                <button class="crt-btn" data-tt="200" type="button">P200 MARKETS</button>
+                <button class="crt-btn" data-tt="300" type="button">P300 WEATHER</button>
+                <button id="btn-replay-dial" class="crt-btn" type="button" onclick="document.getElementById('boot-overlay').hidden=false">☎ DIAL 56K</button>
+              </div>
+            </div>
+            <div id="tt-grid" class="tt-grid"></div>
+            <!-- V2 LIVE 56K CARRIER OSCILLOSCOPE + GLOBAL 1986 BBS RELAY NODES -->
+            <div class="tele-lower-grid">
+              <div class="crt-box">
+                <h3 id="scope-title">LIVE 56K CARRIER OSCILLOSCOPE &amp; NEURAL PACKET STREAM</h3>
+                <canvas id="scope-canvas" class="scope-canvas" width="720" height="175"></canvas>
+              </div>
+              <div class="crt-box">
+                <h3 id="nodes-title">ACTIVE 1986 → 2026 BBS RELAY NODES</h3>
+                <div class="node-list">
+                  <div class="node-row"><span>NODE-01 · SAIGON_VN</span><strong>11ms ● LIVE</strong></div>
+                  <div class="node-row"><span>NODE-02 · SEATTLE_AWS</span><strong>24ms ● LIVE</strong></div>
+                  <div class="node-row"><span>NODE-03 · TOKYO_CRT</span><strong>19ms ● LIVE</strong></div>
+                  <div class="node-row"><span>NODE-04 · LONDON_BBC</span><strong>42ms ● LIVE</strong></div>
+                  <div class="node-row"><span>NODE-05 · KIRO_SPEC_AI</span><strong>08ms ● SYNC</strong></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- [F2] PHANTOM AI ORACLE CLI -->
+          <section id="pane-oracle" class="view-pane" hidden>
+            <div class="tt-bar">
+              <strong id="oracle-head">PHANTOM AI ORACLE · COMMAND-LINE INTELLIGENCE</strong>
+              <div class="tt-pages">
+                <button class="crt-btn" data-quick-cmd="/help" type="button">/help</button>
+                <button class="crt-btn" data-quick-cmd="/audit" type="button">/audit</button>
+                <button class="crt-btn" data-quick-cmd="/code debounce" type="button">/code</button>
+                <button class="crt-btn" data-quick-cmd="/haunt" type="button">/haunt</button>
+                <button class="crt-btn" data-quick-cmd="/clear" type="button">/clear</button>
+              </div>
+            </div>
+            <div id="term-log" class="term-log"></div>
+            <div class="term-input-row">
+              <input id="term-input" class="crt-input" type="text" placeholder="Type /help, /audit, /code, /haunt or ask any question..." />
+              <button id="btn-term-send" class="crt-btn" type="button">EXECUTE ↵</button>
+            </div>
+          </section>
+
+          <!-- [F3] DIAL-UP BBS FORUM -->
+          <section id="pane-bbs" class="view-pane" hidden>
+            <div class="tt-bar"><strong id="bbs-head">DIAL-UP MESSAGE BOARD · PERSISTENT ASCII COMMUNITY</strong></div>
+            <div id="bbs-list" class="bbs-list"></div>
+            <form id="bbs-form" class="crt-box" style="display:flex;flex-direction:column;gap:8px;">
+              <h3 id="bbs-form-head">+ POST NEW BULLETIN TO MAINFRAME</h3>
+              <input id="bbs-title" class="crt-input" type="text" placeholder="Bulletin Subject..." required />
+              <input id="bbs-body" class="crt-input" type="text" placeholder="Message body..." required />
+              <button id="bbs-send-btn" class="crt-btn" type="submit" style="width:fit-content;">TRANSMIT BULLETIN →</button>
+            </form>
+          </section>
+
+          <!-- [F4] GHOSTWRITER WORDSTAR 1986 -->
+          <section id="pane-writer" class="view-pane" hidden>
+            <div class="tt-bar">
+              <strong id="writer-head">GHOSTWRITER WORDSTAR 1986 · DISTRACTION-FREE AI EDITOR</strong>
+              <div class="tt-pages">
+                <span id="writer-wc" style="font-size:11.5px;align-self:center;">28 WORDS</span>
+                <button id="btn-ai-outline" class="crt-btn" type="button">✦ AI OUTLINE</button>
+                <button id="btn-export-md" class="crt-btn" type="button">⬇ EXPORT .MD</button>
+              </div>
+            </div>
+            <textarea id="writer-area" class="crt-textarea" aria-label="WordStar Editor"></textarea>
+          </section>
+
+          <!-- [F5] PHANTOM INVADERS ARCADE -->
+          <section id="pane-arcade" class="view-pane" hidden>
+            <div class="arcade-hud">
+              <span><em id="lbl-arc-score" style="font-style:normal;">SCORE:</em> <strong id="arc-score">00000</strong></span>
+              <span><em id="lbl-arc-hi" style="font-style:normal;">HI-SCORE:</em> <strong id="arc-hi">01200</strong></span>
+              <span id="arc-wave">WAVE 1</span>
+              <span><em id="lbl-arc-lives" style="font-style:normal;">LIVES:</em> <strong id="arc-lives">▲▲▲</strong></span>
+              <button id="btn-arc-start" class="crt-btn" type="button">▶ START ARCADE</button>
+            </div>
+            <canvas id="arcade-canvas" width="820" height="440"></canvas>
+          </section>
+
+          <!-- [F6] .KIRO SPEC INSPECTOR -->
+          <section id="pane-kiro" class="view-pane" hidden>
+            <div class="tt-bar">
+              <strong id="kiro-head">.KIRO SPEC-DRIVEN ARCHITECTURE INSPECTOR</strong>
+              <div class="tt-pages">
+                <button class="crt-btn active" data-kfile="specs/requirements.md" type="button">requirements.md</button>
+                <button class="crt-btn" data-kfile="specs/design.md" type="button">design.md</button>
+                <button class="crt-btn" data-kfile="steering/product.md" type="button">product.md</button>
+                <button class="crt-btn" data-kfile="hooks/crt-accessibility-guard.json" type="button">hooks.json</button>
+              </div>
+            </div>
+            <pre id="kiro-code" class="term-log" style="white-space:pre-wrap;"></pre>
+          </section>
+        </main>
+
+        <footer class="os-footer">
+          <span id="footer-l">KEYS: [F1]–[F6] SWITCH APPS · [☎ DIAL 56K] REPLAY MODEM HANDSHAKE · BUILT WITH KIRO SPECS</span>
+          <span id="footer-r">KIROWEEN 2026 · RESURRECTION CATEGORY · MIT OPEN SOURCE</span>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANIFESTO / STORY MODAL (WHY WE RESURRECTED 1986) -->
+  <div id="story-modal" class="story-backdrop" hidden>
+    <div class="story-card" role="dialog" aria-modal="true">
+      <div class="story-head">
+        <strong id="story-title">📖 WHY WE RESURRECTED 1986 · THE QUIET INTERNET MANIFESTO</strong>
+        <button id="story-close" class="crt-btn" type="button">✕</button>
+      </div>
+      <div id="story-body" class="story-chapters"></div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js?v=9"></script>
+</body>
+</html>
