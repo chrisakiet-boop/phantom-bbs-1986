@@ -67,9 +67,9 @@ body {
   transition: background-image 0.35s ease;
 }
 html[data-phosphor="fuji"] .hk-hero-bg { background-image: url("fuji-neon-banner.jpg"); background-position: center 38%; }
-html[data-phosphor="ny"] .hk-hero-bg { background-image: url("ny-neon-banner.jpg"); background-position: center 34%; }
-html[data-phosphor="paris"] .hk-hero-bg { background-image: url("paris-neon-banner.jpg"); background-position: center 28%; filter: saturate(1.45) contrast(1.14) hue-rotate(-14deg); }
-html[data-phosphor="london"] .hk-hero-bg { background-image: url("london-neon-banner.jpg"); background-position: center 34%; filter: saturate(1.45) contrast(1.16) hue-rotate(8deg); }
+html[data-phosphor="green"] .hk-hero-bg { background-image: url("ny-neon-banner.jpg"); background-position: center 34%; }
+html[data-phosphor="amber"] .hk-hero-bg { background-image: url("paris-neon-banner.jpg"); background-position: center 28%; filter: saturate(1.45) contrast(1.14) hue-rotate(-14deg); }
+html[data-phosphor="ghost"] .hk-hero-bg { background-image: url("london-neon-banner.jpg"); background-position: center 34%; filter: saturate(1.45) contrast(1.16) hue-rotate(8deg); }
 .hk-hero-scrim {
   position: absolute;
   inset: 0;
